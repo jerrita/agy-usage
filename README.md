@@ -55,3 +55,7 @@ input = 3.00
 cache_read = 0.15
 output = 15.00
 ```
+
+## License
+
+Licensed under [MITNC-1.0](LICENSE) (`LicenseRef-MITNC-1.0`).

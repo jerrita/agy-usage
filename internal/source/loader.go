@@ -18,7 +18,7 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"github.com/MisakiNet/agy-usage/internal/proto"
+	"github.com/jerrita/agy-usage/internal/proto"
 )
 
 // Record represents a single deduplicated LLM API call extracted from Antigravity logs.

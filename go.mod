@@ -1,4 +1,4 @@
-module github.com/MisakiNet/agy-usage
+module github.com/jerrita/agy-usage
 
 go 1.26.10
 

@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/MisakiNet/agy-usage/internal/agg"
-	"github.com/MisakiNet/agy-usage/internal/pricing"
+	"github.com/jerrita/agy-usage/internal/agg"
+	"github.com/jerrita/agy-usage/internal/pricing"
 )
 
 // Options controls output formatting.

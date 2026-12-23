@@ -10,7 +10,7 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"github.com/MisakiNet/agy-usage/internal/proto"
+	"github.com/jerrita/agy-usage/internal/proto"
 )
 
 func pbTag(dst []byte, num uint64, wire int) []byte {

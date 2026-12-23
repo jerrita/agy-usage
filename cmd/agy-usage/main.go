@@ -8,10 +8,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/MisakiNet/agy-usage/internal/agg"
-	"github.com/MisakiNet/agy-usage/internal/pricing"
-	"github.com/MisakiNet/agy-usage/internal/render"
-	"github.com/MisakiNet/agy-usage/internal/source"
+	"github.com/jerrita/agy-usage/internal/agg"
+	"github.com/jerrita/agy-usage/internal/pricing"
+	"github.com/jerrita/agy-usage/internal/render"
+	"github.com/jerrita/agy-usage/internal/source"
 )
 
 const version = "0.1.0"
