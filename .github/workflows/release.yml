@@ -1,0 +1,72 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Vet & Test
+        run: |
+          go vet ./...
+          go test -race ./...
+
+      - name: Build & Package
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p dist
+
+          build_tar() {
+            local goos="$1" goarch="$2"
+            local stage="dist/stage_${goos}_${goarch}"
+            mkdir -p "$stage"
+            GOOS="$goos" GOARCH="$goarch" go build -trimpath \
+              -ldflags="-s -w -X main.version=${VERSION}" \
+              -o "${stage}/agy-usage" ./cmd/agy-usage
+            cp README.md LICENSE "$stage/"
+            tar -C "$stage" -czf "dist/agy-usage_${VERSION}_${goos}_${goarch}.tar.gz" agy-usage README.md LICENSE
+            rm -rf "$stage"
+          }
+
+          build_zip() {
+            local goos="$1" goarch="$2"
+            local stage="dist/stage_${goos}_${goarch}"
+            mkdir -p "$stage"
+            GOOS="$goos" GOARCH="$goarch" go build -trimpath \
+              -ldflags="-s -w -X main.version=${VERSION}" \
+              -o "${stage}/agy-usage.exe" ./cmd/agy-usage
+            cp README.md LICENSE "$stage/"
+            (cd "$stage" && zip -q "../agy-usage_${VERSION}_${goos}_${goarch}.zip" agy-usage.exe README.md LICENSE)
+            rm -rf "$stage"
+          }
+
+          build_tar darwin arm64
+          build_tar linux amd64
+          build_tar linux arm64
+          build_zip windows amd64
+
+          (cd dist && sha256sum agy-usage_* > checksums.txt)
+          ls -lh dist/
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/agy-usage_* dist/checksums.txt \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes

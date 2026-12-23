@@ -1,7 +1,8 @@
 .PHONY: all build install test vet fmt clean
 
 GOFLAGS := -trimpath
-LDFLAGS := -s -w
+VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
+LDFLAGS := -s -w -X main.version=$(VERSION)
 INSTALL_DIR ?= $(HOME)/.local/bin
 
 all: build

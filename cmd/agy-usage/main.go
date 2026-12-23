@@ -14,7 +14,7 @@ import (
 	"github.com/jerrita/agy-usage/internal/source"
 )
 
-const version = "0.1.0"
+var version = "dev"
 
 type stringSlice []string
 

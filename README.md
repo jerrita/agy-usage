@@ -4,7 +4,17 @@ Local CLI tool for extracting Antigravity (`agy`) token usage by day, ISO week, 
 
 ## Install
 
+Download a prebuilt archive from [GitHub Releases](https://github.com/jerrita/agy-usage/releases):
+
+- macOS arm64 (`darwin_arm64.tar.gz`)
+- Linux x64 (`linux_amd64.tar.gz`) / arm64 (`linux_arm64.tar.gz`)
+- Windows x64 (`windows_amd64.zip`)
+
+Or install from source:
+
 ```bash
+go install github.com/jerrita/agy-usage/cmd/agy-usage@latest
+# or from a local clone:
 make install   # installs static binary to ~/.local/bin/agy-usage
 ```
 

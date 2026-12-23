@@ -337,12 +337,20 @@ func sqliteReadOnlyDSN(path string) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	return formatSQLiteURI(abs), nil
+}
+
+func formatSQLiteURI(absPath string) string {
+	p := strings.ReplaceAll(filepath.ToSlash(absPath), "\\", "/")
+	if !strings.HasPrefix(p, "/") {
+		p = "/" + p
+	}
 	u := url.URL{
 		Scheme:   "file",
-		Path:     filepath.ToSlash(abs),
+		Path:     p,
 		RawQuery: "mode=ro&_pragma=busy_timeout(2000)&_pragma=query_only(1)",
 	}
-	return u.String(), nil
+	return u.String()
 }
 
 func loadDB(job fileJob) ([]Record, error) {

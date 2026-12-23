@@ -161,3 +161,28 @@ func TestLoadDedupAndLongTranscript(t *testing.T) {
 		t.Fatalf("expected rewritten long transcript record, got %+v", recs[2])
 	}
 }
+
+func TestFormatSQLiteURI(t *testing.T) {
+	cases := []struct {
+		in   string
+		want string
+	}{
+		{
+			in:   "/home/user/a.db",
+			want: "file:///home/user/a.db?mode=ro&_pragma=busy_timeout(2000)&_pragma=query_only(1)",
+		},
+		{
+			in:   "/home/user/my dir/a.db",
+			want: "file:///home/user/my%20dir/a.db?mode=ro&_pragma=busy_timeout(2000)&_pragma=query_only(1)",
+		},
+		{
+			in:   `C:\Users\user\my dir\a.db`,
+			want: "file:///C:/Users/user/my%20dir/a.db?mode=ro&_pragma=busy_timeout(2000)&_pragma=query_only(1)",
+		},
+	}
+	for _, tc := range cases {
+		if got := formatSQLiteURI(tc.in); got != tc.want {
+			t.Errorf("formatSQLiteURI(%q) = %q, want %q", tc.in, got, tc.want)
+		}
+	}
+}
