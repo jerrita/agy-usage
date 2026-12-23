@@ -51,31 +51,23 @@ func Table(w io.Writer, report agg.Report, opts Options) {
 		sub   bool
 	}
 	rows := make([]row, 0, len(report.Buckets)*2)
-	maxLabel := len(firstHeader)
-	if len("Total") > maxLabel {
-		maxLabel = len("Total")
+	wLabel := runeLen(firstHeader)
+	if tw := runeLen("Total"); tw > wLabel {
+		wLabel = tw
 	}
 	for _, b := range report.Buckets {
 		rows = append(rows, row{label: b.Label, t: b.Totals})
-		if len(b.Label) > maxLabel {
-			maxLabel = len(b.Label)
+		if rw := runeLen(b.Label); rw > wLabel {
+			wLabel = rw
 		}
 		if opts.Breakdown && report.Mode != agg.ModeModels {
 			for _, m := range b.Models {
 				lbl := "  └ " + m.Model
 				rows = append(rows, row{label: lbl, t: m.Totals, sub: true})
-				if len(lbl) > maxLabel {
-					maxLabel = len(lbl)
+				if rw := runeLen(lbl); rw > wLabel {
+					wLabel = rw
 				}
 			}
-		}
-	}
-
-	// Calculate rune width for accurate alignment with box-drawing characters.
-	wLabel := maxLabel
-	for _, r := range rows {
-		if rw := runeLen(r.label); rw > wLabel {
-			wLabel = rw
 		}
 	}
 

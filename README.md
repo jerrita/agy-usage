@@ -11,10 +11,11 @@ make install   # installs static binary to ~/.local/bin/agy-usage
 ## Usage
 
 ```bash
-agy-usage                 # daily summary (default)
-agy-usage daily --days 7  # last 7 days
-agy-usage weekly -b       # ISO weeks (Mon-Sun) with per-model breakdown
-agy-usage monthly         # monthly summary
+agy-usage                 # daily summary with per-model breakdown (default)
+agy-usage daily --days 7  # last 7 days by model
+agy-usage daily -s        # period totals only (hide per-model rows)
+agy-usage weekly          # ISO weeks (Mon-Sun) with per-model breakdown
+agy-usage monthly         # monthly summary with per-model breakdown
 agy-usage models          # totals by canonical model
 agy-usage pricing         # active pricing table (USD / 1M tokens)
 ```
@@ -23,7 +24,8 @@ Flags:
 
 - `--since YYYY-MM-DD`, `--until YYYY-MM-DD`, `--days N`: date filters (in `--tz`)
 - `--model <substr>`: case-insensitive substring filter
-- `-b, --breakdown`: per-model rows under each time bucket
+- `-b, --breakdown`: per-model rows under each time bucket (default: true)
+- `-s, --summary`, `--no-breakdown`: hide per-model rows (show period totals only)
 - `--exact`: comma-separated exact token counts instead of `K`/`M`/`B`
 - `--json`, `--csv`: structured output
 - `--tz <IANA>`: bucketing timezone (default `Local`)

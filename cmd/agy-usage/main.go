@@ -49,6 +49,7 @@ func run(args []string) error {
 		days        int
 		modelFilter string
 		breakdown   bool
+		summary     bool
 		exact       bool
 		asJSON      bool
 		asCSV       bool
@@ -63,8 +64,11 @@ func run(args []string) error {
 	fs.StringVar(&untilStr, "until", "", "include records on/before YYYY-MM-DD")
 	fs.IntVar(&days, "days", 0, "include the last N days (inclusive of today)")
 	fs.StringVar(&modelFilter, "model", "", "filter by model substring (case-insensitive)")
-	fs.BoolVar(&breakdown, "breakdown", false, "show per-model breakdown under each period")
-	fs.BoolVar(&breakdown, "b", false, "shorthand for --breakdown")
+	fs.BoolVar(&breakdown, "breakdown", true, "show per-model breakdown under each period (default: true)")
+	fs.BoolVar(&breakdown, "b", true, "shorthand for --breakdown")
+	fs.BoolVar(&summary, "summary", false, "hide per-model breakdown (show period totals only)")
+	fs.BoolVar(&summary, "s", false, "shorthand for --summary")
+	fs.BoolVar(&summary, "no-breakdown", false, "hide per-model breakdown (alias for --summary)")
 	fs.BoolVar(&exact, "exact", false, "display full comma-separated token counts")
 	fs.BoolVar(&asJSON, "json", false, "output JSON")
 	fs.BoolVar(&asCSV, "csv", false, "output CSV")
@@ -106,6 +110,9 @@ func run(args []string) error {
 		return err
 	}
 
+	if summary {
+		breakdown = false
+	}
 	useColor := !noColor && os.Getenv("NO_COLOR") == "" && render.IsTTY(os.Stdout)
 	renderOpts := render.Options{
 		Breakdown: breakdown,
@@ -239,7 +246,9 @@ Flags:
   --until YYYY-MM-DD   Include records on or before date
   --days N             Include the last N days (inclusive of today)
   --model SUBSTR       Filter by model name substring (case-insensitive)
-  -b, --breakdown      Show per-model rows under each period
+  -b, --breakdown      Show per-model rows under each period (default: true)
+  -s, --summary        Hide per-model rows (period totals only)
+  --no-breakdown       Alias for --summary
   --exact              Print full comma-separated token counts
   --json               Output JSON
   --csv                Output CSV
